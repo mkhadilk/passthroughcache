@@ -2,8 +2,10 @@ package mongocacheadaptor
 
 import (
 	"context"
+	"fmt"
 	"log"
 
+	"github.com/google/uuid"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 )
@@ -50,7 +52,25 @@ func AddListner(db *mongo.Database, collectionname string, handlechange func(cha
 			log.Printf("Failed to decode event: %v", err)
 			continue
 		}
-		handlechange(event.DocumentKey.ID.(string))
+
+		var id string
+		switch event.DocumentKey.ID.(type) {
+		case uuid.UUID:
+			id = event.DocumentKey.ID.(uuid.UUID).String()
+		case string:
+			id = event.DocumentKey.ID.(string)
+		case int:
+			id = fmt.Sprintf("%d", event.DocumentKey.ID)
+		case int64:
+			id = fmt.Sprintf("%d", event.DocumentKey.ID)
+		case float32:
+			id = fmt.Sprintf("%f", event.DocumentKey.ID)
+		case float64:
+			id = fmt.Sprintf("%f", event.DocumentKey.ID)
+		default:
+			id = fmt.Sprintf("%+v", event.DocumentKey.ID)
+		}
+		handlechange(id)
 	}
 
 	return nil

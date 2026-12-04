@@ -2,7 +2,10 @@ module github.com/mkhadilk/passthroughcache
 
 go 1.26.3
 
-require go.mongodb.org/mongo-driver v1.17.10
+require (
+	github.com/google/uuid v1.6.0
+	go.mongodb.org/mongo-driver v1.17.10
+)
 
 require (
 	github.com/golang/snappy v0.0.4 // indirect
